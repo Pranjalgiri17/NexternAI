@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nextern AI — Your Personal Internship Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nextern AI</div>
+  <ul class="nav-links">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#workflow">How It Works</a></li>
+    <li><a href="#resume-demo">Live Demo</a></li>
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#creator">Creator</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#resume-input" class="btn-secondary">Analyze my resume</a>
+    <a href="#" id="sign-in-link" class="btn-secondary">Sign In</a>
+    <a href="#" id="sign-up-link" class="nav-cta">Sign Up</a>
+  </div>
+</nav>
+
+<div class="auth-modal-overlay" id="auth-modal-overlay">
+  <div class="auth-modal" role="dialog" aria-modal="true">
+    <div class="auth-close" id="auth-close">×</div>
+    <div class="auth-tab-switcher">
+      <div class="auth-tab active" data-mode="signin" id="auth-tab-signin">Sign In</div>
+      <div class="auth-tab" data-mode="signup" id="auth-tab-signup">Sign Up</div>
+    </div>
+    <h3 id="auth-title">Welcome back</h3>
+    <p class="section-desc" id="auth-description">Sign in to unlock resume intelligence and company match analysis.</p>
+    <form class="auth-form" id="auth-form">
+      <input type="text" id="auth-username" class="auth-input" placeholder="Full name" hidden />
+      <input type="email" id="auth-email" class="auth-input" placeholder="Email address" required />
+      <input type="password" id="auth-password" class="auth-input" placeholder="Password" required />
+      <button type="submit" class="auth-submit" id="auth-submit">Continue</button>
+      <div class="auth-error" id="auth-error"></div>
+      <div class="auth-footer">
+        <span id="auth-switch-text">New here?</span>
+        <span class="auth-link" id="auth-switch-link">Create an account</span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<section id="hero" class="page-hero">
+  <div class="aurora hero-aurora-1"></div>
+  <div class="aurora hero-aurora-2"></div>
+  <div class="aurora hero-aurora-3"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <span class="section-label">Resume Intelligence Platform</span>
+      <h1>Turn Your Resume Into Career Opportunities</h1>
+      <p>Analyze your profile, evaluate company fit, discover relevant opportunities, and create personalized outreach strategies from a single platform.</p>
+      <div class="hero-buttons">
+        <a href="#resume-input" class="btn-primary">Analyze my resume</a>
+        <a href="#resume-demo" class="btn-secondary">See sample report</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="hero-metric"><strong>10+</strong><span>Target Companies</span></div>
+        <div class="hero-metric"><strong>4</strong><span>Evaluation Engines</span></div>
+        <div class="hero-metric"><strong>100%</strong><span>Personalized Guidance</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-card">
+        <div class="report-label">Sample candidate brief</div>
+        <div class="report-hero">
+          <div class="report-avatar">PG</div>
+          <div class="report-meta">
+            <strong>Pranjal Giri</strong>
+            <span>Early career candidate with strong software and product thinking.</span>
+          </div>
+        </div>
+        <div class="pill-list">
+          <span class="pill">Python</span>
+          <span class="pill">React.js</span>
+          <span class="pill">Node.js</span>
+          <span class="pill">Data Analytics</span>
+        </div>
+        <div class="hero-card-grid">
+          <div class="hero-card-pill"><strong>Top Match</strong><span>Razorpay — 88%</span></div>
+          <div class="hero-card-pill"><strong>Focus</strong><span>Full Stack Development</span></div>
+          <div class="hero-card-pill"><strong>Strength</strong><span>Product Thinking</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resume-input">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Resume Intelligence</div>
+      <h2 class="section-title">Upload your resume or paste your profile</h2>
+      <p class="section-desc">Send your resume to Nextern AI to generate a professional internship readiness report for early career roles.</p>
+    </div>
+    <div class="resume-panel reveal">
+      <div class="upload-card">
+        <div class="resume-card-title">Resume Input</div>
+        <div class="file-input-wrapper">
+          <input type="file" id="resume-file" accept=".pdf,.txt" />
+          <div class="file-name" id="file-name">Upload PDF or text file</div>
+          <div class="upload-helper">Choose a PDF or plain text resume, or paste your profile below for instant analysis.</div>
+        </div>
+        <textarea id="resume-textarea" class="textarea-input" placeholder="Paste your resume text here if you do not want to upload a file."></textarea>
+        <button id="analyze-button" class="btn-primary analysis-button">Analyze Resume</button>
+        <div class="status-pill" id="status-pill">Ready to analyze</div>
+        <div class="error-message" id="analysis-error"></div>
+      </div>
+      <div class="result-card" id="result-card">
+        <div class="result-card-inner">
+          <div class="result-header">
+            <div>
+              <div class="section-label">Resume Intelligence Report</div>
+              <h3 class="section-title" style="font-size:1.9rem; margin-top:8px;">Result overview</h3>
+            </div>
+            <div class="loader" id="analysis-loader" hidden></div>
+          </div>
+          <div class="result-body">
+            <div class="result-item">
+              <span class="result-label">Candidate Name</span>
+              <div id="result-name" class="result-value">Awaiting resume upload</div>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Skills Detected</span>
+              <div id="result-skills" class="result-grid"></div>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Top Company Matches</span>
+              <div id="result-top-matches" class="result-list"></div>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Strengths</span>
+              <div id="result-strengths" class="result-grid"></div>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Improvement Areas</span>
+              <div id="result-improvements" class="result-grid"></div>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Recommendation</span>
+              <div id="result-recommendation" class="result-value"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Features</div>
+      <h2 class="section-title">Powerful tools for early career success</h2>
+      <p class="section-desc">Nextern AI combines profile analysis, company research, fit assessment, and outreach guidance into one premium experience.</p>
+    </div>
+    <div class="feature-grid reveal">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M10 12h4"/><path d="M10 16h4"/><path d="M10 8h2"/></svg></div>
+        <h3>Resume Intelligence</h3>
+        <p>Identify strengths, skill gaps, technical capabilities, and suitable career paths from your profile.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16V7.5L14.5 2H4z"/><path d="M14 2v6h6"/><path d="M8 15h8"/><path d="M8 19h6"/></svg></div>
+        <h3>Company Research</h3>
+        <p>Understand role expectations, hiring requirements, and opportunity alignment across leading organizations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M14.5 9.5 18 6"/></svg></div>
+        <h3>Match Analysis</h3>
+        <p>Evaluate how well your profile aligns with target opportunities using structured assessment.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h8"/></svg></div>
+        <h3>Personalized Outreach</h3>
+        <p>Generate tailored outreach recommendations designed to improve response rates and networking outcomes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">A clean, premium pipeline for your internship journey</h2>
+      <p class="section-desc">From resume upload to action-ready recommendations, Nextern AI creates a clear path for early career candidates.</p>
+    </div>
+    <div class="pipeline-grid reveal">
+      <div class="pipeline-step">
+        <div class="pipeline-step-number">1</div>
+        <div class="pipeline-step-body">
+          <h3>Upload Resume</h3>
+          <p>Deliver your latest resume or paste your profile details for immediate analysis.</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-number">2</div>
+        <div class="pipeline-step-body">
+          <h3>Profile Evaluation</h3>
+          <p>Automated scoring identifies strengths, gaps, and fit against career targets.</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-number">3</div>
+        <div class="pipeline-step-body">
+          <h3>Opportunity Matching</h3>
+          <p>See how your profile compares to target companies and role expectations.</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-number">4</div>
+        <div class="pipeline-step-body">
+          <h3>Personalized Recommendations</h3>
+          <p>Receive tailored outreach and preparation guidance for each opportunity.</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-number">5</div>
+        <div class="pipeline-step-body">
+          <h3>Career Action Plan</h3>
+          <p>Get a practical path forward with next steps to strengthen your applications.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resume-demo">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Live Demo</div>
+      <h2 class="section-title">Premium sample report</h2>
+      <p class="section-desc">A polished report layout that demonstrates how Nextern AI delivers actionable insight and company fit at a glance.</p>
+    </div>
+    <div class="report-grid reveal">
+      <div class="report-card">
+        <div class="report-card-inner">
+          <div class="report-label">Candidate</div>
+          <div class="report-hero">
+            <div class="report-avatar">PG</div>
+            <div class="report-meta">
+              <strong>Pranjal Giri</strong>
+              <span>Software engineering candidate with product-forward thinking and analytic strength.</span>
+            </div>
+          </div>
+          <div class="pill-list">
+            <span class="pill">Python</span>
+            <span class="pill">React.js</span>
+            <span class="pill">Node.js</span>
+            <span class="pill">Data Analytics</span>
+          </div>
+          <div class="report-highlight">
+            <div class="detail-card">
+              <strong>Top Matches</strong>
+              <div class="match-list">
+                <div class="match-item"><span>Razorpay</span><b>88%</b></div>
+                <div class="match-item"><span>Google</span><b>84%</b></div>
+                <div class="match-item"><span>Amazon</span><b>81%</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-card-inner">
+          <div class="detail-card">
+            <strong>Strengths</strong>
+            <p>Full Stack Development, Product Thinking, Data-driven problem solving.</p>
+          </div>
+          <div class="detail-card">
+            <strong>Improvement Areas</strong>
+            <p>System Design, Advanced DSA, deeper project storytelling.</p>
+          </div>
+          <div class="detail-card">
+            <strong>Recommendation</strong>
+            <p>Apply for Software Engineering and Product roles with a focus on team collaboration and measurable impact.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="technology">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Technology</div>
+      <h2 class="section-title">Built for growth, performance, and security</h2>
+      <p class="section-desc">Nextern AI uses intelligent evaluation and scalable architecture to support early career candidates at every stage.</p>
+    </div>
+    <div class="tech-grid reveal">
+      <div class="tech-card">
+        <div class="tech-icon">🖥️</div>
+        <div>
+          <h3>Modern Frontend</h3>
+          <p>Fast, polished interfaces that feel premium and intuitive to use.</p>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">☁️</div>
+        <div>
+          <h3>Scalable Backend</h3>
+          <p>Reliable API delivery that supports secure analysis for multiple users.</p>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">⚙️</div>
+        <div>
+          <h3>Intelligent Evaluation Engine</h3>
+          <p>Structured scoring and fit analysis designed for career-impact decisions.</p>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🔒</div>
+        <div>
+          <h3>Secure Architecture</h3>
+          <p>Designed to protect candidate data and support trusting user interactions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="creator">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Creator</div>
+      <h2 class="section-title">Meet the creator</h2>
+    </div>
+    <div class="creator-card reveal">
+      <div>
+        <div class="creator-avatar">PG</div>
+      </div>
+      <div>
+        <div class="creator-name">Pranjal Giri</div>
+        <div class="creator-badges">
+          <span class="creator-badge">Google Student Ambassador</span>
+        </div>
+        <p class="creator-desc">Building intelligent digital products that help students discover opportunities, evaluate career fit, and take action with confidence.</p>
+        <p class="creator-desc">Focused on technology, innovation, and creating impactful user experiences for early career professionals.</p>
+        <div class="creator-links">
+          <a href="https://www.linkedin.com/in/pranjal-giri" target="_blank">LinkedIn</a>
+          <a href="https://github.com/pranjalgiri" target="_blank">GitHub</a>
+          <a href="mailto:pranjalgiri26774@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">Nextern AI</div>
+    <div class="footer-tagline">Your Personal Internship Intelligence Platform</div>
+    <div class="footer-tech">
+      <span class="footer-pill">Resume Intelligence</span>
+      <span class="footer-pill">Company Research</span>
+      <span class="footer-pill">Match Analysis</span>
+      <span class="footer-pill">Personalized Outreach</span>
+      <span class="footer-pill">Intelligence Engine</span>
+      <span class="footer-pill">Startup workflow</span>
+    </div>
+    <div class="footer-copy">Built by Pranjal Giri · B.Tech CSE · Google Student Ambassador</div>
+  </div>
+</footer>
+
+<script>
+// ─── PARTICLE CANVAS ───
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 1.5 + 0.3;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.speedY = (Math.random() - 0.5) * 0.3;
+    this.opacity = Math.random() * 0.5 + 0.1;
+    const colors = ['rgba(139,92,246,', 'rgba(6,182,212,', 'rgba(244,114,182,', 'rgba(255,255,255,'];
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color + this.opacity + ')';
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ─── SCROLL REVEAL ───
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), 80);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// ─── STAGGER reveals in grids ───
+document.querySelectorAll('.problem-grid .problem-card, .match-grid .match-card, .tech-grid .tech-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 80) + 'ms';
+});
+
+// ─── NAV SCROLL EFFECT ───
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 60) {
+    nav.style.background = 'rgba(5,5,8,0.95)';
+  } else {
+    nav.style.background = 'rgba(5,5,8,0.7)';
+  }
+});
+
+// ─── COUNTER ANIMATION ───
+function animateCounter(el, target, suffix='') {
+  let current = 0;
+  const increment = target / 40;
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) { current = target; clearInterval(timer); }
+    el.textContent = Math.floor(current) + suffix;
+  }, 30);
+}
+
+// ─── ATS BAR ANIMATION on scroll ───
+const atsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.ats-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => { bar.style.width = w; }, 200);
+      });
+      atsObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.demo-card').forEach(el => atsObserver.observe(el));
+
+// ─── RING ANIMATION ───
+const ringObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.ring-fill').forEach(ring => {
+        const orig = ring.getAttribute('stroke-dashoffset');
+        ring.style.strokeDashoffset = '163.4';
+        setTimeout(() => {
+          ring.style.transition = 'stroke-dashoffset 1.2s ease';
+          ring.style.strokeDashoffset = orig;
+        }, 300);
+      });
+      ringObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.match-card').forEach(el => ringObserver.observe(el));
+
+// ─── SMOOTH scroll for nav ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if ((href === '#resume-input' || href === '#dashboard') && !isAuthenticated()) {
+      e.preventDefault();
+      openAuthModal('signin');
+      return;
+    }
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ─── AUTH FLOW ───
+const apiBase = 'http://127.0.0.1:8000';
+const authOverlay = document.getElementById('auth-modal-overlay');
+const authClose = document.getElementById('auth-close');
+const authForm = document.getElementById('auth-form');
+const authModeTabs = document.querySelectorAll('.auth-tab');
+const authTitle = document.getElementById('auth-title');
+const authDescription = document.getElementById('auth-description');
+const authUsername = document.getElementById('auth-username');
+const authEmail = document.getElementById('auth-email');
+const authPassword = document.getElementById('auth-password');
+const authSubmit = document.getElementById('auth-submit');
+const authError = document.getElementById('auth-error');
+const authSwitchText = document.getElementById('auth-switch-text');
+const authSwitchLink = document.getElementById('auth-switch-link');
+const signInLink = document.getElementById('sign-in-link');
+const signUpLink = document.getElementById('sign-up-link');
+const dashboardLink = document.getElementById('dashboard-link');
+const dashboardSection = document.getElementById('dashboard');
+const dashboardUsername = document.getElementById('dashboard-username');
+const dashboardAnalyzeButton = document.getElementById('dashboard-analyze-button');
+const dashboardLogoutButton = document.getElementById('dashboard-logout-button');
+let authMode = 'signin';
+
+function isAuthenticated() {
+  return Boolean(localStorage.getItem('nexternAuthToken'));
+}
+
+function getAuthHeaders() {
+  const token = localStorage.getItem('nexternAuthToken');
+  return token ? { 'Authorization': `Bearer ${token}` } : {};
+}
+
+function openAuthModal(mode = 'signin') {
+  if (!authOverlay) return;
+  setAuthMode(mode);
+  authOverlay.classList.add('active');
+  authEmail.focus();
+}
+
+function closeAuthModal() {
+  if (!authOverlay) return;
+  authOverlay.classList.remove('active');
+  clearAuthError();
+}
+
+function setAuthMode(mode) {
+  authModeTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode));
+  const isSignup = mode === 'signup';
+  authMode = mode;
+  authTitle.textContent = isSignup ? 'Create your Nextern account' : 'Welcome back';
+  authDescription.textContent = isSignup
+    ? 'Sign up to unlock resume intelligence and company match analysis.'
+    : 'Sign in to unlock resume intelligence and company match analysis.';
+  authUsername.hidden = !isSignup;
+  authUsername.required = isSignup;
+  authSubmit.textContent = isSignup ? 'Create account' : 'Sign in';
+  authSwitchText.textContent = isSignup ? 'Already have an account?' : 'New here?';
+  authSwitchLink.textContent = isSignup ? 'Sign in instead' : 'Create an account';
+  clearAuthError();
+}
+
+function setAuthError(message) {
+  if (authError) authError.textContent = message;
+}
+
+function clearAuthError() {
+  setAuthError('');
+}
+
+function updateAuthDisplay(username) {
+  const signedIn = Boolean(username);
+  if (signInLink) signInLink.textContent = signedIn ? 'Logout' : 'Sign In';
+  if (signUpLink) signUpLink.textContent = signedIn ? `Hi, ${username}` : 'Sign Up';
+  if (resumeTextarea) resumeTextarea.disabled = !signedIn;
+  if (resumeFileInput) resumeFileInput.disabled = !signedIn;
+  if (analyzeButton) {
+    analyzeButton.disabled = !signedIn;
+    analyzeButton.style.cursor = signedIn ? 'pointer' : 'not-allowed';
+  }
+  if (dashboardSection) dashboardSection.classList.toggle('dashboard-visible', signedIn);
+  if (dashboardUsername) dashboardUsername.textContent = signedIn ? username : 'Member';
+  if (dashboardAnalyzeButton) {
+    dashboardAnalyzeButton.disabled = !signedIn;
+    dashboardAnalyzeButton.style.cursor = signedIn ? 'pointer' : 'not-allowed';
+  }
+  if (dashboardLogoutButton) {
+    dashboardLogoutButton.style.display = signedIn ? 'inline-flex' : 'none';
+  }
+  if (statusPill) statusPill.textContent = signedIn
+    ? 'Ready to analyze'
+    : 'Sign in to unlock resume intelligence';
+}
+
+async function logout() {
+  localStorage.removeItem('nexternAuthToken');
+  localStorage.removeItem('nexternAuthUser');
+  updateAuthDisplay(null);
+  if (dashboardLink) dashboardLink.textContent = 'Dashboard';
+}
+
+async function handleAuthSubmit(event) {
+  event.preventDefault();
+  clearAuthError();
+  const email = authEmail.value.trim();
+  const password = authPassword.value;
+  const username = authUsername.value.trim();
+
+  if (!email || !password) {
+    setAuthError('Email and password are required.');
+    return;
+  }
+  if (authMode === 'signup' && !username) {
+    setAuthError('Full name is required for signup.');
+    return;
+  }
+
+  authSubmit.disabled = true;
+
+  try {
+    const endpoint = authMode === 'signup' ? '/signup' : '/signin';
+    const body = authMode === 'signup'
+      ? { username, email, password }
+      : { email, password };
+    const response = await fetch(apiBase + endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      setAuthError(data.detail || data.message || 'Unable to authenticate.');
+      return;
+    }
+    localStorage.setItem('nexternAuthToken', data.token);
+    localStorage.setItem('nexternAuthUser', data.username);
+    updateAuthDisplay(data.username);
+    closeAuthModal();
+  } catch (error) {
+    setAuthError('Unable to connect to backend.');
+  } finally {
+    authSubmit.disabled = false;
+  }
+}
+
+async function verifyAuth() {
+  const token = localStorage.getItem('nexternAuthToken');
+  if (!token) {
+    updateAuthDisplay(null);
+    return;
+  }
+  try {
+    const response = await fetch(apiBase + '/profile', {
+      method: 'GET',
+      headers: getAuthHeaders(),
+    });
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    updateAuthDisplay(data.username);
+  } catch {
+    await logout();
+  }
+}
+
+if (authClose) authClose.addEventListener('click', closeAuthModal);
+if (authOverlay) authOverlay.addEventListener('click', (e) => {
+  if (e.target === authOverlay) closeAuthModal();
+});
+if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+if (authModeTabs) authModeTabs.forEach(tab => {
+  tab.addEventListener('click', () => setAuthMode(tab.dataset.mode));
+});
+if (authSwitchLink) authSwitchLink.addEventListener('click', () => {
+  setAuthMode(authMode === 'signup' ? 'signin' : 'signup');
+});
+if (signInLink) signInLink.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (isAuthenticated()) {
+    logout();
+  } else {
+    openAuthModal('signin');
+  }
+});
+if (signUpLink) signUpLink.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (!isAuthenticated()) {
+    openAuthModal('signup');
+  }
+});
+if (dashboardAnalyzeButton) dashboardAnalyzeButton.addEventListener('click', () => {
+  if (!isAuthenticated()) {
+    openAuthModal('signin');
+    return;
+  }
+  const target = document.querySelector('#resume-input');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+if (dashboardLogoutButton) dashboardLogoutButton.addEventListener('click', () => {
+  logout();
+});
+if (dashboardLink) dashboardLink.addEventListener('click', (e) => {
+  if (!isAuthenticated()) {
+    e.preventDefault();
+    openAuthModal('signin');
+  }
+});
+
+// ─── RESUME ANALYSIS INTERACTION ───
+const resumeFileInput = document.getElementById('resume-file');
+const resumeTextarea = document.getElementById('resume-textarea');
+const analyzeButton = document.getElementById('analyze-button');
+const statusPill = document.getElementById('status-pill');
+const errorMessage = document.getElementById('analysis-error');
+const loader = document.getElementById('analysis-loader');
+const resultName = document.getElementById('result-name');
+const resultSkills = document.getElementById('result-skills');
+const resultMatches = document.getElementById('result-top-matches');
+const resultStrengths = document.getElementById('result-strengths');
+const resultImprovements = document.getElementById('result-improvements');
+const resultRecommendation = document.getElementById('result-recommendation');
+const fileNameLabel = document.getElementById('file-name');
+let selectedFile = null;
+
+verifyAuth();
+
+if (resumeFileInput) {
+  resumeFileInput.addEventListener('change', (event) => {
+    const files = event.target.files;
+    if (files && files[0]) {
+      selectedFile = files[0];
+      fileNameLabel.textContent = `${selectedFile.name} (${Math.round(selectedFile.size / 1024)} KB)`;
+      setStatus('File ready. Paste text or click Analyze.');
+    } else {
+      selectedFile = null;
+      fileNameLabel.textContent = 'Upload PDF or text file';
+    }
+  });
+}
+
+if (resumeTextarea) {
+  resumeTextarea.addEventListener('input', () => {
+    if (resumeTextarea.value.trim()) {
+      selectedFile = null;
+      if (resumeFileInput) resumeFileInput.value = '';
+      fileNameLabel.textContent = 'Upload PDF or text file';
+    }
+  });
+}
+
+if (analyzeButton) {
+  analyzeButton.addEventListener('click', analyzeResume);
+}
+
+function setStatus(message) {
+  if (statusPill) statusPill.textContent = message;
+}
+
+function setLoading(isLoading) {
+  if (loader) loader.hidden = !isLoading;
+  if (analyzeButton) {
+    analyzeButton.disabled = isLoading;
+    analyzeButton.style.cursor = isLoading ? 'not-allowed' : 'pointer';
+  }
+}
+
+function showError(message) {
+  if (errorMessage) {
+    errorMessage.textContent = message;
+    errorMessage.style.display = 'block';
+  }
+  setStatus('Analysis failed');
+}
+
+function clearError() {
+  if (errorMessage) {
+    errorMessage.textContent = '';
+    errorMessage.style.display = 'none';
+  }
+}
+
+async function readResumeFile(file) {
+  if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+    const url = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+    return url;
+  }
+  return await file.text();
+}
+
+function createBadge(text) {
+  const badge = document.createElement('span');
+  badge.className = 'result-badge';
+  badge.textContent = text;
+  return badge;
+}
+
+function createMatchItem(match) {
+  const item = document.createElement('div');
+  item.className = 'match-item';
+  item.innerHTML = `<span>${match.company}</span><span class="match-score">${match.score}%</span>`;
+  return item;
+}
+
+function renderAnalysis(analysis) {
+  if (resultName) resultName.textContent = analysis.candidate || 'Candidate';
+  if (resultSkills) {
+    resultSkills.innerHTML = '';
+    (analysis.skills || []).forEach(skill => resultSkills.appendChild(createBadge(skill)));
+  }
+  if (resultMatches) {
+    resultMatches.innerHTML = '';
+    (analysis.top_matches || []).forEach(match => resultMatches.appendChild(createMatchItem(match)));
+  }
+  if (resultStrengths) {
+    resultStrengths.innerHTML = '';
+    (analysis.strengths || []).forEach(strength => resultStrengths.appendChild(createBadge(strength)));
+  }
+  if (resultImprovements) {
+    resultImprovements.innerHTML = '';
+    (analysis.improvements || []).forEach(item => resultImprovements.appendChild(createBadge(item)));
+  }
+  if (resultRecommendation) resultRecommendation.textContent = analysis.recommendation || '';
+}
+
+async function analyzeResume() {
+  clearError();
+  setStatus('Preparing resume...');
+  let payload = resumeTextarea ? resumeTextarea.value.trim() : '';
+
+  if (selectedFile) {
+    setStatus('Reading uploaded file...');
+    try {
+      payload = await readResumeFile(selectedFile);
+    } catch (error) {
+      showError('Unable to read the uploaded file. Paste resume text or try another file.');
+      return;
+    }
+  }
+
+  if (!payload) {
+    showError('Paste your resume text or upload a PDF/text file to continue.');
+    return;
+  }
+
+  setLoading(true);
+  setStatus('Analyzing resume...');
+
+  try {
+    const response = await fetch('http://127.0.0.1:8000/analyze', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+      },
+      body: JSON.stringify({ resume: payload }),
+    });
+
+    if (!response.ok) {
+      const message = await response.text();
+      throw new Error(`Server error: ${response.status} ${message}`);
+    }
+
+    const data = await response.json();
+    if (!data || !data.candidate) {
+      throw new Error('Unexpected response from backend.');
+    }
+
+    renderAnalysis(data);
+    setStatus('Analysis complete');
+  } catch (error) {
+    if (error instanceof TypeError) {
+      showError('Unable to connect to Nextern AI backend.');
+    } else {
+      showError(error.message || 'Unable to connect to Nextern AI backend.');
+    }
+  } finally {
+    setLoading(false);
+  }
+}
+
+// ─── Subtle float animation on hero cards ───
+const floatCards = document.querySelectorAll('.float-card');
+floatCards.forEach((card, i) => {
+  card.style.animation = `float${i % 2 === 0 ? 'A' : 'B'} ${3 + i * 0.5}s ease-in-out infinite`;
+});
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes floatA { 0%,100% { transform: translateY(0px) } 50% { transform: translateY(-8px) } }
+  @keyframes floatB { 0%,100% { transform: translateY(-4px) } 50% { transform: translateY(4px) } }
+`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>
